@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Al Narenj — Interior & Architectural Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&family=Cormorant:ital,wght@1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  :root {
+    --ivory:      #FAF8F4;
+    --cream:      #F3EFE7;
+    --parchment:  #EAE3D8;
+    --sand:       #D6CABC;
+    --gold:       #C4A97D;
+    --gold-light: #DFC9A0;
+    --charcoal:   #1A1915;
+    --charcoal-2: #2C2A25;
+    --muted:      #6B6456;
+    --faint:      #9E958A;
+    --divider:    rgba(180,165,145,0.35);
+    --ff-display: 'Cormorant Garamond', Georgia, serif;
+    --ff-body:    'Jost', sans-serif;
+    --ff-italic:  'Cormorant', Georgia, serif;
+    --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: var(--ff-body);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CURSOR ─────────────────────────────────────────── */
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(196,169,125,0.55);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s var(--ease-out), width 0.4s, height 0.4s, opacity 0.3s;
+  }
+  .cursor-ring.hovered { width:52px; height:52px; opacity:0.8; }
+
+  /* ─── SCROLL BAR ──────────────────────────────────────── */
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--sand); border-radius:2px; }
+
+  /* ─── SELECTION ───────────────────────────────────────── */
+  ::selection { background: rgba(196,169,125,0.22); }
+
+  /* ─── NOISE TEXTURE OVERLAY ───────────────────────────── */
+  body::after {
+    content:''; position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9997; opacity:0.4;
+  }
+
+  /* ─── NAVIGATION ─────────────────────────────────────── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:1000;
+    padding: 0 60px;
+    display: flex; align-items:center; justify-content:space-between;
+    height: 80px;
+    transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(250,248,244,0.93);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 var(--divider);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 22px; font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--charcoal);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display:flex; gap:44px; list-style:none;
+  }
+  .nav-links a {
+    font-family: var(--ff-body);
+    font-size: 11px; font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px;
+    background: var(--gold);
+    transition: width 0.4s var(--ease-out);
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-links a:hover::after { width:100%; }
+  .nav-cta {
+    font-family: var(--ff-body);
+    font-size: 10px; font-weight: 400;
+    letter-spacing: 0.25em; text-transform:uppercase;
+    color: var(--ivory);
+    background: var(--charcoal);
+    padding: 12px 26px;
+    text-decoration:none;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ivory); }
+
+  /* ─── HAMBURGER (mobile) ──────────────────────────────── */
+  .hamburger {
+    display:none; flex-direction:column; gap:5px;
+    cursor:none; border:none; background:transparent; padding:4px;
+  }
+  .hamburger span {
+    display:block; width:24px; height:1px; background:var(--charcoal);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .mobile-menu {
+    display:none; position:fixed; inset:0; background:var(--ivory);
+    z-index:999; flex-direction:column; align-items:center; justify-content:center;
+    gap:40px; opacity:0; transition:opacity 0.4s;
+  }
+  .mobile-menu.open { opacity:1; }
+  .mobile-menu a {
+    font-family:var(--ff-display); font-size:32px; font-weight:400;
+    letter-spacing:0.08em; color:var(--charcoal); text-decoration:none;
+  }
+
+  /* ─── HERO ───────────────────────────────────────────── */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display:flex; align-items:flex-end; overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background-image: url('https://static.wixstatic.com/media/5ded19_cbfd03f58ed14a00afcd652f515ceb71~mv2.jpg/v1/fill/w_1920,h_1100,al_c,q_90,usm_0.33_1.00_0.00,enc_avif,quality_auto/5ded19_cbfd03f58ed14a00afcd652f515ceb71~mv2.jpg');
+    background-size:cover; background-position:center;
+    transform: scale(1.06);
+    animation: heroScale 12s var(--ease-out) forwards;
+  }
+  @keyframes heroScale { to { transform:scale(1); } }
+  .hero-overlay {
+    position:absolute; inset:0;
+    background: linear-gradient(
+      to top,
+      rgba(26,25,21,0.72) 0%,
+      rgba(26,25,21,0.18) 50%,
+      rgba(26,25,21,0.05) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index:2;
+    padding: 0 80px 90px;
+    max-width:900px;
+    opacity:0; animation: heroFadeUp 1.4s 0.6s var(--ease-out) forwards;
+  }
+  @keyframes heroFadeUp {
+    from { opacity:0; transform:translateY(40px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .hero-label {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.35em; text-transform:uppercase;
+    color: rgba(220,200,165,0.9);
+    margin-bottom:24px; display:block;
+  }
+  .hero-headline {
+    font-family: var(--ff-display);
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--ivory); letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--gold-light); font-weight: 300;
+  }
+  .hero-sub {
+    font-family:var(--ff-body); font-size:14px; font-weight:300;
+    letter-spacing:0.06em; line-height:1.9;
+    color: rgba(235,228,215,0.75);
+    margin-bottom:48px; max-width:520px;
+  }
+  .hero-actions { display:flex; align-items:center; gap:40px; }
+  .btn-primary {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.3em; text-transform:uppercase;
+    color: var(--charcoal); background: var(--ivory);
+    padding:16px 36px; text-decoration:none;
+    display:inline-block;
+    transition: background 0.35s, color 0.35s, transform 0.35s;
+    position:relative; overflow:hidden;
+  }
+  .btn-primary::before {
+    content:''; position:absolute; inset:0;
+    background:var(--gold); transform:translateX(-105%);
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn-primary span { position:relative; z-index:1; }
+  .btn-primary:hover::before { transform:translateX(0); }
+  .btn-primary:hover { color: var(--ivory); }
+  .hero-scroll {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.28em; text-transform:uppercase;
+    color: rgba(220,200,165,0.7);
+    display:flex; align-items:center; gap:14px;
+    text-decoration:none;
+  }
+  .hero-scroll-line {
+    width:40px; height:1px; background:rgba(220,200,165,0.5);
+    animation: scrollLine 2s ease-in-out infinite alternate;
+  }
+  @keyframes scrollLine { to { width:70px; } }
+  .hero-marquee {
+    position:absolute; bottom:0; left:0; right:0;
+    height:44px; background:rgba(26,25,21,0.65);
+    backdrop-filter:blur(6px);
+    display:flex; align-items:center; overflow:hidden;
+    border-top:1px solid rgba(196,169,125,0.2);
+  }
+  .marquee-track {
+    display:flex; gap:80px; white-space:nowrap;
+    animation: marqueeAnim 22s linear infinite;
+    padding:0 40px;
+  }
+  @keyframes marqueeAnim { to { transform:translateX(-50%); } }
+  .marquee-item {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.3em; text-transform:uppercase;
+    color:rgba(220,200,165,0.65); flex-shrink:0;
+  }
+  .marquee-dot { color:var(--gold); margin:0 30px; }
+
+  /* ─── SECTION UTILITY ────────────────────────────────── */
+  .section-wrap { padding: 140px 80px; }
+  .section-label {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.35em; text-transform:uppercase;
+    color: var(--gold); margin-bottom:20px; display:block;
+  }
+  .section-title {
+    font-family:var(--ff-display); font-size:clamp(36px,4.5vw,64px);
+    font-weight:300; line-height:1.1; color:var(--charcoal);
+    letter-spacing:-0.01em;
+  }
+  .section-title em { font-style:italic; color:var(--muted); }
+  .thin-rule {
+    width:48px; height:1px; background:var(--gold);
+    margin:32px 0;
+  }
+  .section-body {
+    font-size:15px; line-height:2.0; color:var(--muted);
+    max-width:560px; font-weight:300;
+  }
+
+  /* ─── INTRO STRIP ─────────────────────────────────────── */
+  .intro-strip {
+    background: var(--charcoal);
+    padding: 60px 80px;
+    display:flex; align-items:center; gap:80px;
+    border-bottom:1px solid rgba(196,169,125,0.15);
+  }
+  .intro-strip-number {
+    font-family:var(--ff-display); font-size:clamp(64px,8vw,110px);
+    font-weight:300; color:rgba(196,169,125,0.12);
+    flex-shrink:0; line-height:1;
+    letter-spacing:-0.03em;
+  }
+  .intro-strip-text {
+    font-family:var(--ff-display); font-size:clamp(22px,2.8vw,40px);
+    font-weight:300; line-height:1.45;
+    color:rgba(250,248,244,0.88); letter-spacing:0.01em;
+  }
+  .intro-strip-text em { font-style:italic; color:var(--gold-light); }
+  .intro-stats {
+    margin-left:auto; flex-shrink:0;
+    display:flex; gap:60px;
+  }
+  .stat-item { text-align:right; }
+  .stat-number {
+    font-family:var(--ff-display); font-size:44px; font-weight:300;
+    color:var(--ivory); line-height:1; display:block;
+  }
+  .stat-label {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--faint); margin-top:6px; display:block;
+  }
+
+  /* ─── BRAND STORY ──────────────────────────────────────── */
+  .brand-story { background: var(--ivory); }
+  .story-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:100px; align-items:center;
+  }
+  .story-img-wrap {
+    position:relative; overflow:hidden;
+    aspect-ratio:3/4;
+  }
+  .story-img-wrap img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform 0.9s var(--ease-out);
+  }
+  .story-img-wrap:hover img { transform:scale(1.04); }
+  .story-img-accent {
+    position:absolute; bottom:-1px; right:-1px;
+    width:130px; height:130px;
+    border:1px solid rgba(196,169,125,0.4);
+    pointer-events:none;
+  }
+  .story-img-label {
+    position:absolute; top:24px; left:24px;
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--ivory); background:rgba(26,25,21,0.45);
+    backdrop-filter:blur(4px); padding:8px 16px;
+  }
+  .story-text { padding-right:20px; }
+  .story-quote {
+    font-family:var(--ff-italic); font-size:clamp(20px,2.5vw,30px);
+    font-style:italic; font-weight:300; line-height:1.6;
+    color:var(--charcoal-2); margin-bottom:40px;
+    padding-left:24px; border-left:1px solid var(--gold);
+  }
+  .story-origins {
+    display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:52px;
+  }
+  .origin-item {
+    padding:28px; background:var(--cream);
+    border-bottom:1px solid var(--divider);
+    transition:background 0.3s, transform 0.3s;
+  }
+  .origin-item:hover { background:var(--parchment); transform:translateY(-3px); }
+  .origin-label {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.25em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:10px; display:block;
+  }
+  .origin-text { font-size:13.5px; line-height:1.75; color:var(--muted); }
+
+  /* ─── SERVICES ──────────────────────────────────────────── */
+  .services-section { background:var(--cream); }
+  .services-header {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:80px; margin-bottom:80px; align-items:end;
+  }
+  .services-link-all {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--charcoal); text-decoration:none;
+    border-bottom:1px solid var(--charcoal);
+    padding-bottom:4px;
+    align-self:flex-end;
+    transition:color 0.3s, border-color 0.3s;
+  }
+  .services-link-all:hover { color:var(--gold); border-color:var(--gold); }
+  .services-grid {
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+  }
+  .service-card {
+    background:var(--ivory); padding:52px 44px;
+    position:relative; overflow:hidden;
+    cursor:none;
+    transition:background 0.4s;
+    border:1px solid var(--divider);
+  }
+  .service-card::before {
+    content:''; position:absolute; bottom:0; left:0; width:0; height:2px;
+    background:var(--gold); transition:width 0.5s var(--ease-out);
+  }
+  .service-card:hover { background:var(--charcoal); }
+  .service-card:hover::before { width:100%; }
+  .service-card:hover .service-number,
+  .service-card:hover .service-title,
+  .service-card:hover .service-desc,
+  .service-card:hover .service-arrow { color: rgba(250,248,244,0.85); }
+  .service-number {
+    font-family:var(--ff-display); font-size:13px; font-weight:300;
+    letter-spacing:0.15em; color:var(--sand); margin-bottom:36px;
+    display:block; transition:color 0.4s;
+  }
+  .service-icon-line {
+    width:32px; height:1px; background:var(--gold);
+    margin-bottom:28px; transition:width 0.4s;
+  }
+  .service-card:hover .service-icon-line { width:52px; }
+  .service-title {
+    font-family:var(--ff-display); font-size:22px; font-weight:400;
+    line-height:1.3; color:var(--charcoal); margin-bottom:18px;
+    letter-spacing:0.01em; transition:color 0.4s;
+  }
+  .service-desc {
+    font-size:13px; line-height:1.9; color:var(--muted);
+    transition:color 0.4s; font-weight:300;
+  }
+  .service-arrow {
+    position:absolute; bottom:44px; right:44px;
+    font-size:18px; color:var(--sand);
+    transition:color 0.4s, transform 0.4s;
+  }
+  .service-card:hover .service-arrow {
+    color:var(--gold-light); transform:translate(4px,-4px);
+  }
+
+  /* ─── PORTFOLIO ──────────────────────────────────────────── */
+  .portfolio-section { background:var(--ivory); }
+  .portfolio-header {
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:64px;
+  }
+  .portfolio-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    grid-template-rows:auto;
+    gap:16px;
+  }
+  .portfolio-item {
+    position:relative; overflow:hidden; cursor:none;
+  }
+  .portfolio-item:nth-child(1) { grid-column: span 2; aspect-ratio:16/9; }
+  .portfolio-item:nth-child(2) { aspect-ratio:3/4; }
+  .portfolio-item:nth-child(3) { aspect-ratio:3/4; }
+  .portfolio-item:nth-child(4) { aspect-ratio:4/3; }
+  .portfolio-item:nth-child(5) { grid-column: span 2; aspect-ratio:16/9; }
+  .portfolio-item:nth-child(6) { aspect-ratio:1; }
+  .portfolio-item:nth-child(7) { aspect-ratio:4/3; }
+  .portfolio-item:nth-child(8) { aspect-ratio:4/3; }
+  .portfolio-img {
+    width:100%; height:100%; object-fit:cover;
+    transition:transform 1.0s var(--ease-out);
+    display:block;
+  }
+  .portfolio-item:hover .portfolio-img { transform:scale(1.06); }
+  .portfolio-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(26,25,21,0.65) 0%, transparent 50%);
+    opacity:0; transition:opacity 0.5s;
+    display:flex; align-items:flex-end; padding:28px 32px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity:1; }
+  .portfolio-caption {
+    font-family:var(--ff-body); font-size:11px; font-weight:300;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--ivory);
+  }
+  .portfolio-view-all {
+    display:flex; justify-content:center; margin-top:56px;
+  }
+  .btn-outline {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--charcoal); border:1px solid var(--charcoal);
+    padding:16px 44px; text-decoration:none;
+    transition:background 0.35s, color 0.35s;
+    display:inline-block;
+  }
+  .btn-outline:hover { background:var(--charcoal); color:var(--ivory); }
+
+  /* ─── MATERIAL ORIGINS ─────────────────────────────────── */
+  .origins-section {
+    background: var(--charcoal);
+    display:grid; grid-template-columns:1fr 1fr;
+  }
+  .origins-img {
+    aspect-ratio:1/1.1;
+    overflow:hidden;
+  }
+  .origins-img img { width:100%; height:100%; object-fit:cover; }
+  .origins-content {
+    padding:120px 80px;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .origins-label {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:28px; display:block;
+  }
+  .origins-title {
+    font-family:var(--ff-display); font-size:clamp(34px,4vw,58px);
+    font-weight:300; line-height:1.15;
+    color:var(--ivory); margin-bottom:36px; letter-spacing:-0.01em;
+  }
+  .origins-title em { font-style:italic; color:var(--gold-light); }
+  .origins-body {
+    font-size:14.5px; line-height:2.0; color:rgba(230,220,205,0.72);
+    font-weight:300; margin-bottom:52px; max-width:440px;
+  }
+  .origins-regions {
+    display:flex; gap:36px; flex-wrap:wrap;
+    border-top:1px solid rgba(196,169,125,0.2); padding-top:36px;
+  }
+  .region-pill {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.22em; text-transform:uppercase;
+    color:rgba(220,200,165,0.7); display:flex; align-items:center; gap:10px;
+  }
+  .region-pill::before {
+    content:''; width:20px; height:1px; background:var(--gold); display:block;
+  }
+
+  /* ─── WHY US / TRUST ─────────────────────────────────────── */
+  .trust-section { background:var(--ivory); }
+  .trust-intro {
+    text-align:center; max-width:700px; margin:0 auto 96px;
+  }
+  .trust-grid {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  }
+  .trust-card {
+    padding:60px 44px; border:1px solid var(--divider);
+    text-align:center; transition:background 0.4s;
+  }
+  .trust-card:hover { background:var(--cream); }
+  .trust-icon {
+    width:48px; height:48px; margin:0 auto 32px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .trust-icon svg { width:28px; height:28px; stroke:var(--gold); fill:none; stroke-width:1; }
+  .trust-card-title {
+    font-family:var(--ff-display); font-size:20px; font-weight:400;
+    color:var(--charcoal); margin-bottom:16px; letter-spacing:0.02em;
+  }
+  .trust-card-text {
+    font-size:13px; line-height:1.85; color:var(--muted);
+  }
+
+  /* ─── TESTIMONIAL STRIP ─────────────────────────────────── */
+  .testimonial-strip {
+    background:var(--parchment);
+    padding:100px 80px;
+    text-align:center;
+  }
+  .testimonial-quote {
+    font-family:var(--ff-italic); font-size:clamp(22px,3vw,40px);
+    font-style:italic; font-weight:300; line-height:1.5;
+    color:var(--charcoal-2); max-width:820px; margin:0 auto 32px;
+  }
+  .testimonial-attr {
+    font-family:var(--ff-body); font-size:11px; font-weight:300;
+    letter-spacing:0.25em; text-transform:uppercase; color:var(--faint);
+  }
+  .testimonial-gold-line {
+    width:40px; height:1px; background:var(--gold);
+    margin:0 auto 40px;
+  }
+
+  /* ─── CTA ─────────────────────────────────────────────────── */
+  .cta-section {
+    position:relative; overflow:hidden;
+    background: var(--charcoal-2);
+    padding:160px 80px;
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:80px; align-items:center;
+  }
+  .cta-bg-img {
+    position:absolute; inset:0;
+    background-image:url('https://static.wixstatic.com/media/5ded19_1552d1b5bd7a47a597d8a43f48cdc926~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_1552d1b5bd7a47a597d8a43f48cdc926~mv2.jpg');
+    background-size:cover; background-position:center;
+    opacity:0.12;
+  }
+  .cta-content { position:relative; z-index:2; }
+  .cta-label {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.35em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:24px; display:block;
+  }
+  .cta-title {
+    font-family:var(--ff-display); font-size:clamp(42px,5vw,72px);
+    font-weight:300; line-height:1.1; color:var(--ivory);
+    letter-spacing:-0.01em;
+  }
+  .cta-title em { font-style:italic; color:var(--gold-light); }
+  .cta-side { position:relative; z-index:2; }
+  .cta-side-text {
+    font-size:15px; line-height:2.0; color:rgba(230,220,205,0.68);
+    font-weight:300; margin-bottom:52px; max-width:400px;
+  }
+  .cta-actions { display:flex; flex-direction:column; gap:16px; align-items:flex-start; }
+  .btn-gold {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--charcoal); background:var(--gold);
+    padding:16px 40px; text-decoration:none; display:inline-block;
+    transition:background 0.35s, transform 0.35s;
+  }
+  .btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+  .btn-ghost {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.28em; text-transform:uppercase;
+    color:rgba(220,200,165,0.7); text-decoration:none;
+    border-bottom:1px solid rgba(220,200,165,0.3);
+    padding-bottom:4px;
+    transition:color 0.3s, border-color 0.3s;
+  }
+  .btn-ghost:hover { color:var(--gold-light); border-color:var(--gold-light); }
+  .contact-info-strip {
+    position:relative; z-index:2; grid-column:1/-1;
+    border-top:1px solid rgba(196,169,125,0.2);
+    padding-top:48px; margin-top:32px;
+    display:flex; gap:64px; align-items:center;
+  }
+  .contact-item {
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .contact-item-label {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.28em; text-transform:uppercase; color:var(--faint);
+  }
+  .contact-item-value {
+    font-family:var(--ff-display); font-size:18px; font-weight:400;
+    color:rgba(250,248,244,0.85); letter-spacing:0.03em;
+    text-decoration:none; transition:color 0.3s;
+  }
+  .contact-item-value:hover { color:var(--gold-light); }
+
+  /* ─── FOOTER ────────────────────────────────────────────── */
+  footer {
+    background: var(--charcoal);
+    border-top:1px solid rgba(196,169,125,0.12);
+    padding:72px 80px 48px;
+  }
+  .footer-top {
+    display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:60px; margin-bottom:72px;
+    padding-bottom:64px; border-bottom:1px solid rgba(196,169,125,0.12);
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family:var(--ff-display); font-size:26px; font-weight:500;
+    letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--ivory); margin-bottom:20px; display:block;
+  }
+  .footer-logo span { color:var(--gold); }
+  .footer-tagline {
+    font-size:13px; line-height:1.85; color:rgba(180,165,145,0.75);
+    max-width:260px; font-weight:300;
+  }
+  .footer-col-title {
+    font-family:var(--ff-body); font-size:10px; font-weight:400;
+    letter-spacing:0.3em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:28px;
+  }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .footer-links a {
+    font-size:13px; color:rgba(180,165,145,0.7); text-decoration:none;
+    font-weight:300; letter-spacing:0.04em;
+    transition:color 0.3s;
+  }
+  .footer-links a:hover { color:var(--ivory); }
+  .footer-bottom {
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .footer-copy {
+    font-size:11px; font-weight:300; letter-spacing:0.12em;
+    color:rgba(180,165,145,0.45);
+  }
+  .footer-social { display:flex; gap:24px; }
+  .footer-social a {
+    font-family:var(--ff-body); font-size:10px; font-weight:300;
+    letter-spacing:0.2em; text-transform:uppercase;
+    color:rgba(180,165,145,0.5); text-decoration:none;
+    transition:color 0.3s;
+  }
+  .footer-social a:hover { color:var(--gold-light); }
+
+  /* ─── REVEAL ANIMATIONS ─────────────────────────────────── */
+  .reveal {
+    opacity:0; transform:translateY(32px);
+    transition:opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.visible {
+    opacity:1; transform:translateY(0);
+  }
+  .reveal-delay-1 { transition-delay:0.12s; }
+  .reveal-delay-2 { transition-delay:0.24s; }
+  .reveal-delay-3 { transition-delay:0.36s; }
+  .reveal-delay-4 { transition-delay:0.48s; }
+
+  /* ─── PROGRESS BAR ──────────────────────────────────────── */
+  .progress-bar {
+    position:fixed; top:0; left:0; height:2px;
+    background:linear-gradient(to right, var(--gold), var(--gold-light));
+    z-index:2000; width:0%; transition:width 0.1s;
+  }
+
+  /* ─── BACK TO TOP ───────────────────────────────────────── */
+  .back-to-top {
+    position:fixed; bottom:40px; right:48px;
+    width:48px; height:48px;
+    background:var(--charcoal); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none; z-index:500;
+    opacity:0; transform:translateY(12px);
+    transition:opacity 0.4s, transform 0.4s, background 0.3s;
+    font-size:18px;
+  }
+  .back-to-top.visible { opacity:1; transform:translateY(0); }
+  .back-to-top:hover { background:var(--gold); color:var(--ivory); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width: 1200px) {
+    .section-wrap { padding:100px 60px; }
+    nav { padding:0 40px; }
+    .intro-strip { padding:50px 60px; }
+    .trust-grid { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:900px) {
+    .nav-links, .nav-cta { display:none; }
+    .hamburger { display:flex; }
+    .mobile-menu { display:flex; }
+    .section-wrap { padding:80px 32px; }
+    nav { padding:0 32px; }
+    .hero-content { padding:0 32px 80px; }
+    .story-grid { grid-template-columns:1fr; gap:56px; }
+    .story-text { padding-right:0; }
+    .services-header { grid-template-columns:1fr; gap:24px; }
+    .services-grid { grid-template-columns:repeat(2,1fr); }
+    .portfolio-grid { grid-template-columns:1fr 1fr; }
+    .portfolio-item:nth-child(1) { grid-column:span 2; }
+    .portfolio-item:nth-child(5) { grid-column:span 2; }
+    .portfolio-item:nth-child(6) { aspect-ratio:4/3; }
+    .origins-section { grid-template-columns:1fr; }
+    .origins-img { aspect-ratio:16/9; max-height:400px; }
+    .origins-content { padding:80px 40px; }
+    .trust-grid { grid-template-columns:1fr 1fr; }
+    .cta-section { grid-template-columns:1fr; padding:100px 40px; }
+    .contact-info-strip { flex-direction:column; gap:32px; align-items:flex-start; }
+    .footer-top { grid-template-columns:1fr 1fr; }
+    .intro-strip { flex-direction:column; gap:32px; }
+    .intro-stats { margin-left:0; justify-content:flex-start; }
+  }
+  @media (max-width:600px) {
+    .services-grid { grid-template-columns:1fr; }
+    .portfolio-grid { grid-template-columns:1fr; }
+    .portfolio-item:nth-child(1),
+    .portfolio-item:nth-child(5) { grid-column:span 1; aspect-ratio:4/3; }
+    .trust-grid { grid-template-columns:1fr; }
+    .footer-top { grid-template-columns:1fr; }
+    .story-origins { grid-template-columns:1fr; }
+    .footer-bottom { flex-direction:column; gap:20px; }
+    .hero-actions { flex-direction:column; align-items:flex-start; }
+    .cta-section { padding:80px 28px; }
+    .hero-marquee { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-to-top" id="backToTop">↑</a>
+
+<!-- NAVIGATION -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Al <span>Narenj</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#heritage">Heritage</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Begin Your Project</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#portfolio" class="mobile-link">Portfolio</a>
+  <a href="#heritage" class="mobile-link">Heritage</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-label">Est. Amman, Jordan — Luxury Design House</span>
+    <h1 class="hero-headline">
+      Where Architecture<br>Meets <em>Living Art</em>
+    </h1>
+    <p class="hero-sub">
+      Bespoke interiors, curated materials, and architectural landscapes — designed for those who demand an uncompromising standard of beauty.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary"><span>Explore Our Work</span></a>
+      <a href="#services" class="hero-scroll">
+        <span class="hero-scroll-line"></span>
+        Discover Services
+      </a>
+    </div>
+  </div>
+  <div class="hero-marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">Interior Architecture</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Bespoke Fabrics</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Hospitality Environments</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Botanical Curation</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Decorative Finishes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Wall Treatments</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Furniture Procurement</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Landscape Design</span>
+      <span class="marquee-dot">✦</span>
+      <!-- Duplicate for infinite loop -->
+      <span class="marquee-item">Interior Architecture</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Bespoke Fabrics</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Hospitality Environments</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Botanical Curation</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Decorative Finishes</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Wall Treatments</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Furniture Procurement</span>
+      <span class="marquee-dot">✦</span>
+      <span class="marquee-item">Landscape Design</span>
+      <span class="marquee-dot">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-strip-number">20+</div>
+  <p class="intro-strip-text">
+    <em>Crafting spaces</em> that transcend decoration —<br>
+    environments that define identity, culture, and legacy.
+  </p>
+  <div class="intro-stats">
+    <div class="stat-item">
+      <span class="stat-number">200+</span>
+      <span class="stat-label">Projects Completed</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">3</span>
+      <span class="stat-label">Countries Sourced</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">7</span>
+      <span class="stat-label">Design Disciplines</span>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND STORY -->
+<section class="brand-story section-wrap" id="about">
+  <div class="story-grid">
+    <div class="story-img-wrap reveal">
+      <img
+        src="https://static.wixstatic.com/media/5ded19_93d01a38d3cb4150b2e201ab0ae0ec39~mv2.jpg/v1/fill/w_800,h_1066,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_93d01a38d3cb4150b2e201ab0ae0ec39~mv2.jpg"
+        alt="Al Narenj Interior Design"
+        loading="lazy"
+      />
+      <div class="story-img-accent"></div>
+      <span class="story-img-label">Al Narenj Studio</span>
+    </div>
+    <div class="story-text reveal reveal-delay-2">
+      <span class="section-label">Our Philosophy</span>
+      <h2 class="section-title">Architecture<br>of <em>Living</em></h2>
+      <div class="thin-rule"></div>
+      <blockquote class="story-quote">
+        "We do not simply design spaces — we architect experiences that become inseparable from the way you live."
+      </blockquote>
+      <p class="section-body">
+        Founded on a passion for exquisite textures and timeless style, Al Narenj has grown into a regional leader in luxury design. From building facades and structural integration to the final botanical accent, every element is considered, curated, and executed to an uncompromising standard.
+      </p>
+      <div class="story-origins">
+        <div class="origin-item">
+          <span class="origin-label">Holistic Vision</span>
+          <p class="origin-text">We bridge interior architecture with landscape, creating seamless indoor–outdoor luxury ecosystems.</p>
+        </div>
+        <div class="origin-item">
+          <span class="origin-label">Global Sourcing</span>
+          <p class="origin-text">Direct connections with prestigious mills in France, Italy, and Turkey ensure exclusive material access.</p>
+        </div>
+        <div class="origin-item">
+          <span class="origin-label">Craftsmanship</span>
+          <p class="origin-text">Every finish, every textile, every surface is selected for its contribution to the whole.</p>
+        </div>
+        <div class="origin-item">
+          <span class="origin-label">Identity</span>
+          <p class="origin-text">We create environments that reflect status, culture, and the singular character of each client.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section section-wrap" id="services">
+  <div class="services-header">
+    <div>
+      <span class="section-label reveal">What We Create</span>
+      <h2 class="section-title reveal reveal-delay-1">Seven Disciplines.<br><em>One Vision.</em></h2>
+    </div>
+    <a href="#contact" class="services-link-all reveal reveal-delay-2">Commission a Project</a>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <span class="service-number">01</span>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Interior Design &<br>Architectural Landscape</h3>
+      <p class="service-desc">Holistic design blending architectural precision with immersive interiors — from building facades to seamless indoor–outdoor environments.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-number">02</span>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Bespoke Fabrics &<br>Material Curation</h3>
+      <p class="service-desc">Exclusive material selection from artisanal textiles and custom upholstery to curated finishes that define the tactile luxury of your space.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-number">03</span>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Strategic Furniture<br>Procurement</h3>
+      <p class="service-desc">Distinctive, high-end furniture that anchors every space — from custom statement pieces to durable outdoor collections of refined aesthetic value.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card reveal">
+      <span class="service-number">04</span>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Home Accessories &<br>Botanical Curation</h3>
+      <p class="service-desc">Artful layering of bespoke accessories and lush botanical elements that transform a well-designed room into a breathable lifestyle sanctuary.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-number">05</span>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Curated Decorative<br>Finishes</h3>
+      <p class="service-desc">Meticulous surface design — from dramatic stone feature walls and sophisticated boiserie to high-end architectural accents of refined texture.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-number">06</span>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Architectural Wallpaper<br>& Wall Treatments</h3>
+      <p class="service-desc">Chinoiserie murals, custom botanical art, and structural feature-wall integration that define the architectural soul of a room.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card reveal" style="grid-column:1/-1; max-width:calc(33.33% - 1px);">
+      <span class="service-number">07</span>
+      <div class="service-icon-line"></div>
+      <h3 class="service-title">Hospitality<br>Environments</h3>
+      <p class="service-desc">Grand, high-impact spaces for prestigious social hosting — blending traditional symmetry with modern luxury for immersive Majlis settings and cultural elegance.</p>
+      <span class="service-arrow">↗</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section section-wrap" id="portfolio">
+  <div class="portfolio-header reveal">
+    <div>
+      <span class="section-label">Selected Works</span>
+      <h2 class="section-title">The Portfolio</h2>
+    </div>
+    <a href="#contact" class="services-link-all">View All Projects</a>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_497d0872318f49be8073a9e58129a7ff~mv2.jpg/v1/fill/w_1400,h_800,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_497d0872318f49be8073a9e58129a7ff~mv2.jpg"
+        alt="Luxury Interior" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Interior Architecture</span></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_eebf0a32655148478773bd8e7b05fe64~mv2.jpg/v1/fill/w_700,h_950,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_eebf0a32655148478773bd8e7b05fe64~mv2.jpg"
+        alt="Bespoke Design" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Bespoke Curation</span></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_5fec01e4909c48e79f523cc3fdeabd2e~mv2.jpg/v1/fill/w_700,h_950,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_5fec01e4909c48e79f523cc3fdeabd2e~mv2.jpg"
+        alt="Decorative Details" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Decorative Finishes</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_b785574369334024b7ce8eec44b5d30d~mv2.jpg/v1/fill/w_700,h_550,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_b785574369334024b7ce8eec44b5d30d~mv2.jpg"
+        alt="Luxury Furniture" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Furniture Procurement</span></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_dcdbc0983817458581c8fe7afce32534~mv2.jpeg/v1/fill/w_1400,h_800,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_dcdbc0983817458581c8fe7afce32534~mv2.jpeg"
+        alt="Hospitality Space" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Hospitality Environment</span></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_d2f2c8feb65646d9be8f20f46c23d390~mv2.jpeg/v1/fill/w_700,h_700,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_d2f2c8feb65646d9be8f20f46c23d390~mv2.jpeg"
+        alt="Wall Treatment" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Wall Treatment</span></div>
+    </div>
+    <div class="portfolio-item reveal">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_420643ec284047ffb7f882e1fa13f640~mv2.jpeg/v1/fill/w_700,h_550,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_420643ec284047ffb7f882e1fa13f640~mv2.jpeg"
+        alt="Botanical Curation" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Botanical Curation</span></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1">
+      <img class="portfolio-img"
+        src="https://static.wixstatic.com/media/5ded19_2f4ad6382d80479786bccbc7c769b04d~mv2.jpeg/v1/fill/w_700,h_550,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_2f4ad6382d80479786bccbc7c769b04d~mv2.jpeg"
+        alt="Landscape Design" loading="lazy"/>
+      <div class="portfolio-overlay"><span class="portfolio-caption">Landscape & Gardens</span></div>
+    </div>
+  </div>
+
+  <div class="portfolio-view-all reveal">
+    <a href="#contact" class="btn-outline">Commission a Bespoke Project</a>
+  </div>
+</section>
+
+<!-- HERITAGE / MATERIAL ORIGINS -->
+<section class="origins-section" id="heritage">
+  <div class="origins-img">
+    <img
+      src="https://static.wixstatic.com/media/5ded19_2e18f69795a84789bbd05e3c66850448~mv2.jpeg/v1/fill/w_900,h_1100,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5ded19_2e18f69795a84789bbd05e3c66850448~mv2.jpeg"
+      alt="Al Narenj Material Heritage" loading="lazy"
+    />
+  </div>
+  <div class="origins-content">
+    <span class="origins-label">Our Heritage</span>
+    <h2 class="origins-title">Sourced from<br>the <em>World's Finest</em></h2>
+    <p class="origins-body">
+      Our curators maintain deep, direct connections with the world's most prestigious textile mills. This allows us to guarantee clients exclusive access to the most refined fabrics and up-to-date trends found anywhere on the globe — before they reach the open market.
+    </p>
+    <a href="#contact" class="btn-gold">Request a Material Consultation</a>
+    <div class="origins-regions">
+      <span class="region-pill">France</span>
+      <span class="region-pill">Italy</span>
+      <span class="region-pill">Turkey</span>
+      <span class="region-pill">Jordan</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / WHY US -->
+<section class="trust-section section-wrap">
+  <div class="trust-intro">
+    <span class="section-label reveal">Why Al Narenj</span>
+    <h2 class="section-title reveal reveal-delay-1">The Standard<br>of <em>Excellence</em></h2>
+    <div class="thin-rule" style="margin:32px auto;"></div>
+    <p class="section-body reveal reveal-delay-2" style="margin:0 auto; text-align:center;">
+      True luxury lies in the details — in the harmonious relationship between every surface, textile, form, and space. This is the philosophy that guides every engagement.
+    </p>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card reveal">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3 class="trust-card-title">Holistic Design</h3>
+      <p class="trust-card-text">We approach every project as a complete ecosystem — interior, exterior, material, and botanical elements unified by a single vision.</p>
+    </div>
+    <div class="trust-card reveal reveal-delay-1">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      </div>
+      <h3 class="trust-card-title">Global Exclusivity</h3>
+      <p class="trust-card-text">Direct relationships with premium mills in France, Italy, and Turkey ensure you receive materials unavailable through conventional retail channels.</p>
+    </div>
+    <div class="trust-card reveal reveal-delay-2">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h3 class="trust-card-title">Client-Centric</h3>
+      <p class="trust-card-text">We transform the complexity of design into a seamless, enjoyable creative journey — tailored entirely to your vision, style, and lifestyle requirements.</p>
+    </div>
+    <div class="trust-card reveal reveal-delay-3">
+      <div class="trust-icon">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <h3 class="trust-card-title">Uncompromising Quality</h3>
+      <p class="trust-card-text">Every project is delivered to an exacting standard. We do not follow trends — we create environments that remain timeless long after trends have passed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial-strip">
+  <div class="testimonial-gold-line"></div>
+  <blockquote class="testimonial-quote reveal">
+    "Al Narenj did not simply design our home — they understood the way we live and translated it into an environment that feels both extraordinary and profoundly ours."
+  </blockquote>
+  <p class="testimonial-attr reveal reveal-delay-1">— Private Residence, Amman</p>
+</div>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg-img"></div>
+  <div class="cta-content">
+    <span class="cta-label">Begin Your Journey</span>
+    <h2 class="cta-title">
+      Your Vision.<br><em>Our Architecture.</em><br>One Experience.
+    </h2>
+  </div>
+  <div class="cta-side">
+    <p class="cta-side-text">
+      Whether you are seeking a complete architectural transformation, a bespoke material curation, or the perfect outdoor sanctuary — Al Narenj brings the world's finest design expertise to your project.
+    </p>
+    <div class="cta-actions">
+      <a href="https://wa.me/962796653566" class="btn-gold">Start on WhatsApp</a>
+      <a href="https://www.instagram.com/alnarenj/" class="btn-ghost">Follow our work on Instagram</a>
+    </div>
+  </div>
+  <div class="contact-info-strip">
+    <div class="contact-item">
+      <span class="contact-item-label">WhatsApp</span>
+      <a href="https://wa.me/962796653566" class="contact-item-value">+962 79 665 3566</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-item-label">Instagram</span>
+      <a href="https://www.instagram.com/alnarenj/" class="contact-item-value">@alnarenj</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-item-label">Facebook</span>
+      <a href="https://www.facebook.com/alnarenj/" class="contact-item-value">Al Narenj</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-item-label">Based in</span>
+      <span class="contact-item-value">Amman, Jordan</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">Al <span>Narenj</span></span>
+      <p class="footer-tagline">
+        A luxury design house curating bespoke interiors, architectural landscapes, and exquisite materials for the discerning few.
+      </p>
+    </div>
+    <div>
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-links">
+        <li><a href="#services">Interior & Architecture</a></li>
+        <li><a href="#services">Fabrics & Materials</a></li>
+        <li><a href="#services">Furniture Procurement</a></li>
+        <li><a href="#services">Home Accessories</a></li>
+        <li><a href="#services">Decorative Finishes</a></li>
+        <li><a href="#services">Wall Treatments</a></li>
+        <li><a href="#services">Hospitality Environments</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Studio</p>
+      <ul class="footer-links">
+        <li><a href="#about">Our Philosophy</a></li>
+        <li><a href="#heritage">Material Heritage</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Connect</p>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/962796653566">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/alnarenj/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/alnarenj/">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Al Narenj Interior & More. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/alnarenj/">Instagram</a>
+      <a href="https://www.facebook.com/alnarenj/">Facebook</a>
+      <a href="https://wa.me/962796653566">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const dot  = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+function animateCursor(){
+  dot.style.left  = mx+'px';
+  dot.style.top   = my+'px';
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.left = rx+'px';
+  ring.style.top  = ry+'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a,button,.service-card,.portfolio-item,.origin-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hovered'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hovered'));
+});
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('mainNav');
+const progress = document.getElementById('progressBar');
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{
+  const st = window.scrollY;
+  const docH = document.body.scrollHeight - window.innerHeight;
+  nav.classList.toggle('scrolled', st > 60);
+  progress.style.width = (st/docH*100)+'%';
+  btt.classList.toggle('visible', st > 400);
+});
+
+/* ── MOBILE MENU ── */
+const hbg = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+let open = false;
+hbg.addEventListener('click',()=>{
+  open = !open;
+  mob.style.display = open ? 'flex' : 'none';
+  setTimeout(()=>mob.classList.toggle('open', open),10);
+});
+document.querySelectorAll('.mobile-link').forEach(l=>l.addEventListener('click',()=>{
+  open=false; mob.style.display='none'; mob.classList.remove('open');
+}));
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.12});
+reveals.forEach(r=>io.observe(r));
+
+/* ── PARALLAX HERO BG ── */
+const heroBg = document.getElementById('heroBg');
+window.addEventListener('scroll',()=>{
+  const s = window.scrollY;
+  if(s < window.innerHeight * 1.5){
+    heroBg.style.transform = `translateY(${s*0.35}px)`;
+  }
+});
+
+/* ── SMOOTH ANCHOR SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t = a.getAttribute('href');
+    if(t==='#') { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+    const el = document.querySelector(t);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+/* ── NUMBER COUNT-UP ── */
+function countUp(el, target, duration=1800){
+  let start=0, st=null;
+  function step(ts){
+    if(!st) st=ts;
+    const prog = Math.min((ts-st)/duration,1);
+    el.textContent = Math.floor(prog*target) + (el.dataset.suffix||'');
+    if(prog<1) requestAnimationFrame(step);
+    else el.textContent = target + (el.dataset.suffix||'');
+  }
+  requestAnimationFrame(step);
+}
+const statsObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const nums = e.target.querySelectorAll('.stat-number');
+      nums.forEach(n=>{
+        const val = parseInt(n.textContent.replace(/\D/g,''));
+        const suffix = n.textContent.replace(/[\d]/g,'');
+        n.dataset.suffix = suffix;
+        countUp(n, val);
+      });
+      statsObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.4});
+document.querySelectorAll('.intro-stats').forEach(el=>statsObserver.observe(el));
+</script>
+</body>
+</html>
